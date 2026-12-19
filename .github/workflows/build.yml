@@ -47,7 +47,9 @@ jobs:
           if [ ! -f gradlew ]; then
             echo "No hay gradlew: generando proyecto Android"
             cd ..
+            rm -rf android
             npx cap add android
+            npx cap sync android
             cd android
           fi
           chmod +x gradlew
