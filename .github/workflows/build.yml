@@ -44,6 +44,12 @@ jobs:
       - name: Build APK
         run: |
           cd android
+          if [ ! -f gradlew ]; then
+            echo "No hay gradlew: generando proyecto Android"
+            cd ..
+            npx cap add android
+            cd android
+          fi
           chmod +x gradlew
           ./gradlew assembleDebug
 
